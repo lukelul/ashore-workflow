@@ -1,0 +1,30 @@
+{
+  "fictional": true,
+  "policy": {
+    "campaign_id": "demo-only", "active": false, "operator": "Example operator",
+    "sender": "operator@example.com", "reporting_timezone": "America/Chicago",
+    "channels": ["email"], "required_history": ["crm", "email:work", "email:personal", "linkedin", "wechat"],
+    "research_max_age_hours": 168, "history_max_age_hours": 2, "history_exceptions": {},
+    "authorization": {"instruction_source": "", "starts_at": "2026-11-22T00:00:00-06:00", "expires_at": "2026-11-22T23:59:59-06:00", "account_ids": [], "channels": [], "intents": []}
+  },
+  "sender": {"address": "operator@example.com", "source": "fixture:profile", "checked_at": "2026-11-22T10:00:00-06:00"},
+  "lead": {
+    "account_id": "DEMO-001", "person_id": "DEMO-P1", "company": "Example Robotics", "aliases": ["Example Robotics"], "domains": ["example.com"],
+    "identity_resolved": true, "owner": "Example operator", "status": "new", "channel": "email", "recipient": "contact@example.com",
+    "intent": "first_touch", "prior_contact": false, "send_state": "draft",
+    "evidence": {
+      "product": {"summary": "Fictional model A", "source": "fixture:product", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "us_trigger": {"summary": "Fictional model-specific U.S. deployment", "source": "fixture:launch", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "responsibility": {"summary": "Fictional current U.S. program lead", "source": "fixture:role", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "direct_route": {"summary": "Fictional direct route", "recipient": "contact@example.com", "source": "fixture:route", "checked_at": "2026-11-22T10:00:00-06:00"}
+    },
+    "history": {
+      "crm": {"state": "reviewed", "source": "fixture:crm", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "email:work": {"state": "reviewed", "source": "fixture:work", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "email:personal": {"state": "reviewed", "source": "fixture:personal", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "linkedin": {"state": "reviewed", "source": "fixture:linkedin", "checked_at": "2026-11-22T10:00:00-06:00"},
+      "wechat": {"state": "reviewed", "source": "fixture:wechat", "checked_at": "2026-11-22T10:00:00-06:00"}
+    }
+  },
+  "draft": {"reviewed": true, "body": "Fictional example only. No actual message is prepared or authorized."}
+}

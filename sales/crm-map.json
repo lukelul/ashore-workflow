@@ -1,0 +1,100 @@
+{
+  "notice": "Example field mapping only. Obtain the operator-approved CRM privately, verify its actual headers, formulas, permissions and timezones before use.",
+  "tabs": {
+    "Accounts": {
+      "key": "Account ID",
+      "headers": [
+        "Account ID",
+        "Company",
+        "Owner",
+        "Stage",
+        "Next action",
+        "Due",
+        "Trigger",
+        "Trigger source",
+        "Primary contact",
+        "Contacts",
+        "Track",
+        "Profile",
+        "Size",
+        "About",
+        "Website",
+        "Why it matters to BSI",
+        "Hook",
+        "Learnings",
+        "Lost reason",
+        "Re-check date",
+        "Added on",
+        "Draft",
+        "Draft status",
+        "Last touch",
+        "Touches",
+        "Links",
+        "Updated by Claude",
+        "Check",
+        "Stage #",
+        "Missing",
+        "Today key",
+        "Today #"
+      ],
+      "protected": [
+        "Contacts",
+        "Touches",
+        "Check",
+        "Stage #",
+        "Missing",
+        "Today key",
+        "Today #"
+      ]
+    },
+    "People": {
+      "key": "Person ID",
+      "headers": [
+        "Person ID",
+        "Account ID",
+        "Company",
+        "Name",
+        "Title",
+        "Role in deal",
+        "Primary",
+        "LinkedIn URL",
+        "LinkedIn status",
+        "Email",
+        "Email status",
+        "Alternative email",
+        "Language",
+        "Introduced by",
+        "Last touch",
+        "Note",
+        "Primary for"
+      ],
+      "protected": [
+        "Primary for"
+      ]
+    },
+    "Activity log": {
+      "key": "Log ID",
+      "headers": [
+        "Log ID",
+        "Date",
+        "Account ID",
+        "Company",
+        "Person ID",
+        "Name",
+        "Channel",
+        "Direction",
+        "Hook",
+        "Template ID",
+        "Summary",
+        "Outcome",
+        "Logged by"
+      ],
+      "protected": []
+    }
+  },
+  "evidence_storage": {
+    "Accounts": "Links stores source/permalink; Next action and Due store the actual next step and agreed date.",
+    "People": "Note stores route/role verification source and date when no dedicated field exists.",
+    "Activity log": "Summary stores recipient, source/message ID or visible sent evidence, attempt key, next action/owner and timestamp with offset. Outcome states draft/sent/replied/bounced separately. Do not invent columns."
+  }
+}
