@@ -20,3 +20,5 @@ Refresh current primary sources for each consequential answer. Keep ordinary aut
 
 ## Deliver useful work
 Lead with the result, evidence and next action. Give a concise brief or revise the existing artifact. State what was checked and what could not be accessed. Use plain language in team/client material; keep detailed evidence in supporting private records.
+
+For dependent work, use the existing private workboard and [action check](docs/workboard-check.md). Record which stages are in scope, deferred or excluded; who has accepted each task; dependencies; waiting reasons and revisit dates; and version-specific review/completion evidence. Keep real ledgers outside this public checkout. A valid ledger is not proof of the underlying facts or permission to act.

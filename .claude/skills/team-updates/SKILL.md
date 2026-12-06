@@ -13,6 +13,8 @@ For each material item establish: project/client, actual owner, latest dated sou
 
 Deduplicate the same event forwarded through email, chat and tracker. Credit each colleague only for evidenced work. Attribute a stated plan as a plan, not a completed task. No observed update means no update found in the checked sources, not that someone has done nothing. Do not score employee performance or infer availability from activity.
 
+When a private workboard or review queue exists, check waiting items whose revisit date or dependency changed, overdue handoffs and reviews tied to an older artifact version. Reconcile flags with current evidence; a due review does not authorize a client nudge. Preserve existing task/CRM IDs. If no queue is accessible, disclose that coverage gap. Keep the queue outside this public checkout.
+
 Separate two kinds of help:
 - Explicit request: who asked whom, for what, source/date and stated deadline.
 - Suggested help: a clearly labelled recommendation inferred from an evidenced blocker; explain why it would matter. Do not turn it into an assigned commitment.

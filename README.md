@@ -23,6 +23,8 @@ If fetching a link is unavailable, download CLAUDE_START_HERE.md and attach it. 
 
 All 18 specialist skills live under .claude/skills. Local agents can use scripts/sales_gate.py for offline checks; it does not send messages or update the CRM. Blank templates live under sales/templates and supply_chains/templates.
 
+[Check dependent tasks and reviews](docs/workboard-check.md) with the read-only workboard helper. Store completed client ledgers outside this public checkout.
+
 ## Public methods, private records
 This is a standalone public edition of the reusable workflow, published November 23, 2026. It contains no client records, source-repository history, live CRM identifiers or account credentials. Internal client work remains in its existing private systems. Read access requires no invitation. Updates to this public edition are curated; it is not an automatic mirror of private work.
 

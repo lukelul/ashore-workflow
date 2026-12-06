@@ -1,5 +1,7 @@
 # Engagement workboard — PRIVATE
 
+Copy this blank template to approved private storage outside this public checkout before entering any client information.
+
 Client / legal entity:
 Account owner / technical contact:
 As of / records checked:
@@ -24,7 +26,7 @@ Next decision:
 | Software / data / ownership (route-dependent) | | | | |
 | Proposed route and Peter's scoped assessment | | | | |
 
-Only populate rows relevant to this scope. Keep client material in this private folder.
+Only populate rows relevant to this scope. Keep client material in approved private storage outside this checkout.
 
 ## Delivery and acceptance
 | Deliverable | Version / location | Reviewer | Client dependency | Acceptance evidence / target |
@@ -39,3 +41,5 @@ Record actual changes to models, ownership, suppliers, manufacturing, software/d
 
 ## Next actions
 At most the actions needed for the next milestone, each with an owner, internal/client date distinction and completion evidence. Reference existing CRM entries instead of duplicating them.
+
+For dependent work, copy the fictional `engagement_actions.json` example to approved private storage and [run its check](../../docs/workboard-check.md). Record stage coverage, dependency IDs, confirmed versus proposed owners, waiting reasons, internal revisit dates and acceptance for the exact current version. This check runs when invoked; it is not a background task service.

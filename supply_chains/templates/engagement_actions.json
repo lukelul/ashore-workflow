@@ -1,0 +1,55 @@
+{
+  "record_ref": "FICTIONAL example \u2014 replace with the canonical account/workboard reference",
+  "scope_ref": "FICTIONAL example \u2014 replace with current authorized task or signed scope",
+  "stages": {
+    "discovery": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "scope": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "onboarding": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "technical": {
+      "disposition": "in_scope",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "plan": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "implementation": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "continuing": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    },
+    "manufacturing": {
+      "disposition": "deferred",
+      "reason": "Example only; decide against the actual scope"
+    }
+  },
+  "tasks": [
+    {
+      "id": "TECH-01",
+      "stage": "technical",
+      "title": "Confirm the configuration to assess",
+      "source_ref": "FICTIONAL source reference \u2014 replace",
+      "owner": "Technical operator",
+      "owner_status": "proposed",
+      "status": "planned",
+      "depends_on": [],
+      "next_action": "Reconcile existing product records with the requested configuration",
+      "completion_test": "Exact model/revision/options linked to source records; conflicts remain explicit",
+      "review_on": "2026-12-07",
+      "date_kind": "internal_review",
+      "review_required": true
+    }
+  ]
+}

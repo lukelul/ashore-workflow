@@ -32,6 +32,8 @@ Refresh current primary sources for each consequential answer. Keep ordinary aut
 ## Deliver useful work
 Lead with the result, evidence and next action. Give a concise brief or revise the existing artifact. State what was checked and what could not be accessed. Use plain language in team/client material; keep detailed evidence in supporting private records.
 
+For dependent work, use the existing private workboard and [action check](https://github.com/lukelul/ashore-workflow/blob/main/docs/workboard-check.md). Record which stages are in scope, deferred or excluded; who has accepted each task; dependencies; waiting reasons and revisit dates; and version-specific review/completion evidence. Keep real ledgers outside this public checkout. A valid ledger is not proof of the underlying facts or permission to act.
+
 
 ---
 
@@ -141,6 +143,125 @@ Keep the handoff short. Link supporting material rather than pasting a transcrip
 This workflow is public and can be read without signing into GitHub. Client storage, email, chats and CRM have separate permissions. Access to the workflow does not grant access to those records.
 
 Do not put private client information in GitHub issues, comments or example files. Do not share a local filesystem link as though teammates can open it.
+
+
+---
+
+## File: docs/technical-delivery.md
+
+[← Assisted workflow](https://github.com/lukelul/ashore-workflow/blob/main/README.md)
+
+# Product assessment
+
+Use this workflow to understand a specific robot configuration, prepare the technical portion of a proposal, or resolve a question that changes the client's next step.
+
+![Exact configuration → evidence and gaps → scoped review. Obtain missing inputs and return to review.](https://github.com/lukelul/ashore-workflow/blob/main/docs/assets/technical-handoff.png)
+
+## Start with the available records
+
+Provide the latest client notes and the current technical draft. Add the model documentation, radio IDs, BOM and manufacturing information already cleared for use. Missing records do not prevent call preparation; they limit the conclusions we can draw.
+
+Match the information request to the stage. For the preliminary screen after the NDA, use the existing ownership information, product overview and available radio/model records to support the go/no-go and quote. After engagement, use the agreed detailed intake. Do not turn a preliminary assessment into a second full-BOM request, or ask again for information the account owner already requested.
+
+| Area | Information to establish |
+|---|---|
+| Product | Exact model/variant, intended use, U.S. timing and changes from earlier versions |
+| Radios and controls | Host/module FCC IDs, connectivity, autonomy and motion-control locations |
+| Components and costs | BOM version, quantities, currency, cost date, purchased versus internally manufactured parts |
+| Origin and battery | Actual manufacturing sites and evidence; cell supplier, pack assembler and pack manufacturing steps |
+| Manufacturing and testing | Assembly, programming, calibration and testing performed at each European, Asian or U.S. site |
+| Software and data | Firmware ownership, update process, cloud services and deployment differences |
+
+Give each assessed configuration a stable ID linked to the model, hardware revision, firmware version, radio/antenna options and relevant manufacturing process. Unknown revisions remain unknown. Keep the received source files unchanged and link each derived fact to its file/version and location. When two records disagree, preserve both and identify which decision needs reconciliation.
+
+## What the agent prepares
+
+- A concise configuration summary with links to the underlying records.
+- An evidence table separating client statements, documents, estimates and missing inputs.
+- Calculations using the agreed cost basis, with unresolved classifications shown as scenarios.
+- The questions that change scope, sourcing, timing or the regulatory route.
+
+For an architecture or manufacturing change, compare the existing design/process with the proposed options before selecting one. Include a no-redesign baseline for review; an engineering change should solve a defined requirement, not follow automatically from a regulatory concern. Map where perception, planning, motion control, stop/interlock functions, communications and updates run, with unknown functions labelled. Before selecting substitute hardware, establish the interface, software/production rights, workload and environmental requirements.
+
+## Design and test readiness
+
+Maintain a short requirements-to-evidence table in the private client record outside this checkout:
+
+| Requirement / risk | Configuration and source | Proposed change | Verification method and pass criterion | Responsible engineer / reviewer | Evidence / unresolved result |
+|---|---|---|---|---|---|
+
+Record who owns design implementation and product safety; do not assume Ashore or a lab has accepted that responsibility. Acceptance limits come from the agreed product requirements, hazard analysis and applicable standards reviewed by the appropriate engineer, lab or specialist. A planned test is not a result, and a successful bench check is not field validation or approval.
+
+Before physical testing, agree the safe setup, qualified test owner and stop conditions. Before a supplier or manufacturing transfer recommendation, record the exact drawing/software revision, production rights, quote assumptions, calibration and end-of-line tests, traceability, and unresolved qualification work. Keep estimated capacity, quoted capacity and demonstrated production capability separate.
+
+For any change to hardware, firmware, antenna, supplier, manufacturing process or security/data flow, identify the affected requirements, cost/origin calculations, prior review and test evidence. Assign the impact review and required retesting before carrying an earlier conclusion forward. Reopen affected decisions; do not silently inherit approval from another revision.
+
+For regulatory questions, use the [FCC assessment skill](https://github.com/lukelul/ashore-workflow/blob/main/.claude/skills/fcc-assessment/SKILL.md). It refreshes the relevant sources and checks applicability before recommending a route. The [workboard](https://github.com/lukelul/ashore-workflow/blob/main/supply_chains/templates/engagement_workboard.md) is available for deeper work; use only the relevant sections.
+
+## Regulatory review
+
+Luke organizes the technical facts and proposed analysis. Peter or the relevant specialist reviews the interpretation. Give the reviewer enough context to make a decision:
+
+| Include | Example of the information needed |
+|---|---|
+| Decision | Which cost treatment or authorization path are we evaluating? |
+| Configuration | Exact product, manufacturing steps and proposed changes |
+| Evidence | Source document, relevant section, date and client records |
+| Open point | Which interpretation or missing fact changes the answer? |
+| Consequence | Effect on the calculation, sourcing plan or proposed work |
+
+Record the answer with its scope and assumptions. Component-cost accounting, customs origin and FCC authorization may involve different tests; a conclusion under one does not automatically resolve the others.
+
+## What comes back to the team
+
+A short assessment, the supporting evidence/calculation file, and the next decision. Show which conclusions are reviewed and which remain provisional. If an input is missing, identify the specific request that would resolve it.
+
+**Example request:**
+
+> Assess this configuration using the records provided. Identify the facts that could change the U.S. route, reconcile the component costs we have, and prepare the unresolved questions for regulatory review. Do not infer missing BOM rows or a legal conclusion from the meeting notes.
+
+
+---
+
+## File: docs/workboard-check.md
+
+[← Assisted workflow](https://github.com/lukelul/ashore-workflow/blob/main/README.md)
+
+# Keep work from disappearing between stages
+
+Use this for an engagement with several dependent tasks. Keep the action ledger in operator-approved private storage OUTSIDE this public checkout, beside the existing private workboard. Reference the CRM and source documents; do not copy the sales tracker or sensitive client data into shared templates.
+
+Start from [engagement_actions.json](https://github.com/lukelul/ashore-workflow/blob/main/supply_chains/templates/engagement_actions.json). Its fictional example is not a client record. Replace the references and dates, define the actual tasks, and record which stages are in scope, deferred or out of scope. Do not turn every future stage into immediate work.
+
+```sh
+python3 scripts/workboard_check.py /path/to/approved-private-storage/engagement_actions.json --as-of YYYY-MM-DD
+```
+
+The date is the operator's local reporting date. The command reads the ledger and prints a report; it does not send, write to the CRM, schedule reminders, verify source contents or perform the work.
+
+## What the check catches
+
+- A stage silently omitted, or an in-scope stage with no work recorded.
+- Missing or merely proposed owners; those tasks do not appear ready to start.
+- Missing dependencies, cycles, or a task marked advanced while its prerequisites remain unfinished.
+- Waiting work without a reason or review date; due items appear in the attention list.
+- A client deadline with no source for the promise.
+- “Done” without completion evidence, or required reviewer acceptance for a different version.
+
+An `internal_review` date is a time to recheck progress, not a promised client deadline or a reason to send another nudge. A review date does not automatically create a calendar event.
+
+## At the start and end of work
+
+1. Reconcile the existing thread, account and deliverable; update only changed task records. Put missing-access limits in the source record.
+2. Run the checker. Resolve errors before relying on its ready list. Choose useful authorized work; a ready task is not permission to send, sign, file or spend.
+3. When waiting, record the needed input and next internal review date. When requesting review, identify the reviewer and exact version. Do not assume a teammate accepted an assignment.
+4. Before marking done, inspect the result and attach evidence for its completion test. If a dependency changes later, revisit affected downstream tasks; the checker cannot discover a changed external file by itself.
+
+## Technical review evidence
+
+For every material design or regulatory decision, link the exact product/configuration and document version, controlling sources with retrieval dates, applicability analysis, superseding-source search, unresolved facts/access gaps, and the assigned reviewer's recorded answer. A blocked source refresh remains an explicit hold on that conclusion. A reference string passing this checker does not prove the source exists or supports the claim.
+
+For physical work, use a requirements-to-test record: requirement or risk, configuration, change, measurable acceptance criterion, responsible engineer, test procedure, result evidence and reviewer. Planned tests and simulations remain separate from measured hardware results. Do not mark a design safe or production-ready from this ledger alone.
 
 
 ---
@@ -467,6 +588,8 @@ Compare like-for-like specifications and commercial terms: quantity, currency, d
 
 Map proposed manufacturing steps, equipment, labor, inspection, yield and qualification. Show bought-versus-built scenarios and integration cost, with source-backed assumptions. Compare against the buyer's incumbent benchmark. Return the plausible options, material gaps and smallest quote/test that would change the decision. Do not claim stock, production capability or orders without evidence.
 
+Review the exact final deliverable against the cited evidence and required specialist decisions before handoff. Keep client inputs and private quotes outside this public checkout; a generic workflow check does not validate the current dossier's facts.
+
 
 ---
 
@@ -575,11 +698,17 @@ description: Turn client inputs into a private product and manufacturing evidenc
 # Map the product and manufacturing facts
 Read ASHORE_OPERATIONS.md, docs/technical-delivery.md and existing client notes. Use only the inputs needed for this stage. No BOM is a reason to prepare scoped questions, not invent rows.
 
+For a preliminary screen after the NDA, reuse the ownership/product overview and available model/radio records. Full technical intake follows the agreed engagement scope. Read current CRM and accessible conversations; do not create another intake or assume historical logs are current.
+
 Identify exact product/configuration, host and modules, autonomy location, radios/FCC IDs, software/data deployment, and manufacturing/programming/testing performed at each site. Record BOM revision, quantities, currency, costs and actual origin evidence. Distinguish cell manufacture from pack assembly and component manufacture from final assembly.
 
 Label client statements, documents, independent evidence, estimates, unknowns and refused information separately. Map each material gap to a decision and smallest useful request. Respect NDA purpose and authorized recipients; offer staged or counsel-only disclosure where appropriate.
 
-Keep the result in approved private storage, using supply_chains/templates/engagement_workboard.md only if no adequate workboard exists. Route regulatory interpretations through fcc-assessment and financial reconciliation through finance-review. Do not export client-derived observations to a shared pattern merely because names were removed.
+Screen relevant companies, owners, affiliates and suppliers against current authoritative sources for the decision. Record list/program coverage, retrieval date, legal names/aliases, matching identifiers and ownership/control gaps in private records. Stale or inaccessible sources leave the screen incomplete. Resolve possible matches and seek appropriate specialist applicability review; no-match results are not legal clearance.
+
+Keep the result and client-specific unknowns in approved private storage outside this public checkout. Copy supply_chains/templates/engagement_workboard.md there only if no adequate workboard exists. Route regulatory interpretations through fcc-assessment and financial reconciliation through finance-review. Do not export client-derived observations to a shared pattern merely because names were removed.
+
+Before delivery, review the exact current draft against its sources and configuration. Distinguish evidence conflicts, missing information and disclosure limits without inferring hidden facts or deception. Confirm required specialist review covers this version; an offline check does not prove factual or legal correctness.
 
 
 ---
@@ -600,6 +729,8 @@ Use the shared CRM, accessible relevant email threads, group chats, meeting note
 For each material item establish: project/client, actual owner, latest dated source, what changed, current state, next action, dependency and timing. Read enough of the thread or document to distinguish a promise, draft, review, sent document, execution, invoice and collected payment. A file modification or Git commit proves a change to an artifact, not completion of the client work. Prefer the actual executed/sent record over a stale tracker or automated meeting summary; surface unresolved conflicts instead of silently choosing one.
 
 Deduplicate the same event forwarded through email, chat and tracker. Credit each colleague only for evidenced work. Attribute a stated plan as a plan, not a completed task. No observed update means no update found in the checked sources, not that someone has done nothing. Do not score employee performance or infer availability from activity.
+
+When a private workboard or review queue exists, check waiting items whose revisit date or dependency changed, overdue handoffs and reviews tied to an older artifact version. Reconcile flags with current evidence; a due review does not authorize a client nudge. Preserve existing task/CRM IDs. If no queue is accessible, disclose that coverage gap. Keep the queue outside this public checkout.
 
 Separate two kinds of help:
 - Explicit request: who asked whom, for what, source/date and stated deadline.
@@ -690,6 +821,8 @@ As of [time + timezone], operator [name], scope [current instruction].
 
 # Engagement workboard — PRIVATE
 
+Copy this blank template to approved private storage outside this public checkout before entering any client information.
+
 Client / legal entity:
 Account owner / technical contact:
 As of / records checked:
@@ -714,7 +847,7 @@ Next decision:
 | Software / data / ownership (route-dependent) | | | | |
 | Proposed route and Peter's scoped assessment | | | | |
 
-Only populate rows relevant to this scope. Keep client material in this private folder.
+Only populate rows relevant to this scope. Keep client material in approved private storage outside this checkout.
 
 ## Delivery and acceptance
 | Deliverable | Version / location | Reviewer | Client dependency | Acceptance evidence / target |
@@ -729,3 +862,5 @@ Record actual changes to models, ownership, suppliers, manufacturing, software/d
 
 ## Next actions
 At most the actions needed for the next milestone, each with an owner, internal/client date distinction and completion evidence. Reference existing CRM entries instead of duplicating them.
+
+For dependent work, copy the fictional `engagement_actions.json` example to approved private storage and [run its check](https://github.com/lukelul/ashore-workflow/blob/main/docs/workboard-check.md). Record stage coverage, dependency IDs, confirmed versus proposed owners, waiting reasons, internal revisit dates and acceptance for the exact current version. This check runs when invoked; it is not a background task service.
